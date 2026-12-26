@@ -1,0 +1,70 @@
+:root {
+  font-family: Inter, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  color: var(--color-text-main);
+  background: var(--color-background);
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+
+  --color-primary: #3b82f6;
+  --color-primary-hover: #2563eb;
+  --color-secondary: #6366f1;
+  --color-background: #090d16;
+  --color-surface: #111827;
+  --color-surface-hover: #1f2937;
+  --color-sidebar: #0b1120;
+  --color-border: #263244;
+  --color-border-subtle: #1f2937;
+  --color-text-main: #f9fafb;
+  --color-text-secondary: #d1d5db;
+  --color-text-muted: #9ca3af;
+  --color-text-disabled: #6b7280;
+  --color-success: #10b981;
+  --color-warning: #f59e0b;
+  --color-error: #ef4444;
+  --color-info: #38bdf8;
+  --color-status-todo: #9ca3af;
+  --color-status-progress: #3b82f6;
+  --color-status-review: #a78bfa;
+  --color-status-completed: #10b981;
+  --color-priority-low: #9ca3af;
+  --color-priority-medium: #38bdf8;
+  --color-priority-high: #f59e0b;
+  --color-priority-urgent: #ef4444;
+  --shadow-card: 0 4px 12px rgb(0 0 0 / 15%);
+  --shadow-dropdown: 0 8px 24px rgb(0 0 0 / 25%);
+  --shadow-modal: 0 20px 40px rgb(0 0 0 / 35%);
+  --transition-fast: 150ms ease-in-out;
+  --transition-normal: 200ms ease-in-out;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  min-width: 320px;
+  min-height: 100%;
+  background: var(--color-background);
+}
+
+body {
+  min-width: 320px;
+  min-height: 100vh;
+  margin: 0;
+}
+
+button {
+  font: inherit;
+}
+
+button:focus-visible {
+  outline: 2px solid var(--color-primary);
+  outline-offset: 3px;
+}
+
+::selection {
+  color: #fff;
+  background: rgb(59 130 246 / 45%);
+}
