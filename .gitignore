@@ -1,0 +1,40 @@
+# Dependencies
+node_modules/
+
+# Environment variables (keep template)
+.env
+.env.*
+!.env.example
+
+# Logs
+logs/
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+# Build artifacts and local files
+dist/
+dist-ssr/
+build/
+coverage/
+*.local
+
+# OS-generated files
+.DS_Store
+Thumbs.db
+Desktop.ini
+
+# Editor-generated files
+.vscode/*
+!.vscode/extensions.json
+.idea/
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?
+
+# Note: .code0/ is intentionally NOT ignored to preserve genuine Code0 assessment evidence.
