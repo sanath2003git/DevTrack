@@ -10,375 +10,200 @@
 
 - **Project Name:** DevTrack
 - **Project Type:** Developer Task and Project Management System
-- **Project Status:** Phase 0 — Repository and Project Setup (Current phase; Phase 0 completion remains unverified while Phase 1 foundation progress has advanced substantially and awaits final verification)
+- **Project Status:** Phases 1–5 MUST implemented, locally verified, and pushed to `main` (`5c2e26e`); Phase 6/7 wrap-up remaining
 - **Technology Stack:** MERN (MongoDB, Express.js, React.js, Node.js)
 - **Repository:** https://github.com/sanath2003git/DevTrack
 - **Repository Visibility:** Public
 - **Development Environment:** Visual Studio Code
 - **Version Control:** Git and GitHub Desktop
 - **Mandatory AI Extension:** Code0 by Frigga Cloud
-- **Assessment Deadline:** 18 December 2026, 3:05 PM IST
+- **Assessment Deadline:** 28 December 2026
 
 ## 2. Current Status
 
-- **Current Phase:** Phase 0 — Repository and Project Setup (unverified items remain; Phase 1 has not officially been closed or promoted until Phase 0 and all Phase 1 acceptance criteria are satisfied)
-- **Current Development Stage:** Phase 0 wrap-up pending; Phase 1 frontend foundation, local MongoDB backend startup, `/api/health`, and temporary Mongoose model validation verified; MongoDB Atlas connectivity, post-layering styling inspection, and runtime CORS verification remain pending
+- **Current Phase:** Phases 6–7 wrap-up (Testing/Security review & Documentation/Submission prep); Phases 1–5 MUST features are complete and verified locally (Phase 0 Code0 VS Code check and Phase 1 MongoDB Atlas connectivity remain open/unresolved)
+- **Current Development Stage:** Application commit `5c2e26e` (`5c2e26eaef5756853a903f581a02ce796b50eca5`, 73 files) pushed to GitHub `main`; `README.md`, `memory.md`, and `phases.md` synchronized (`2026-12-27`)
 - **Last Updated:** 2026-12-27
-- **Overall Health:** Phase 0 unverified; Phase 1 substantially implemented and locally verified against local MongoDB; MongoDB Atlas connectivity unresolved; automated test suites not installed or verified
+- **Overall Health:** Strong — 4 backend test suites (27/27 tests) pass against isolated local test DB (`devtrack_test`), frontend ESLint and Vite build pass, and browser verification passed across Phases 2–5 MUST flows; MongoDB Atlas connectivity and optional Phase 5 `SHOULD` features remain open/deferred
 
-The GitHub repository has been created and cloned locally.
-
-The product requirements document has been created, committed, and pushed.
-
-All six root project context documents, `AGENTS.md`, and `docs/CODE0_USAGE.md` exist locally, along with root `.gitignore`, `client/.gitignore`, and `server/.gitignore` (remote push/public accessibility status of files other than `PRD.md` and Code0 VS Code extension availability remain unverified). Phase 1 frontend foundation work (Tailwind CSS v4 via Vite plugin, `@layer base` reset rules, React Router DOM, Axios service, `.env.example` templates, and `components/dashboard/`) is implemented, with build, lint, dev server startup, and manual route navigation reported passing. Backend startup against **local MongoDB**, `/api/health`, and temporary Mongoose validation for all four models are reported passing, and `cors({ origin: clientUrl, credentials: true })` is now configured. Phase 1 is **not** marked complete because MongoDB Atlas connectivity remains unresolved, styling inspection after the `@layer base` change and credentialed cross-origin CORS runtime testing have not been performed, and standing Phase 0/Phase 1 items remain open.
+All six root project context documents and `docs/CODE0_USAGE.md` exist in the repository, along with `.gitignore` rules protecting `.env` files and `node_modules/`. The complete Phases 1–5 MUST application (authentication, projects with archive/restore, tasks with CRUD/status/priority/due dates/overdue/search/filter/sort, and live dashboard overview) is implemented, verified against local MongoDB, and pushed in commit `5c2e26e`.
 
 ## 3. Completed Work
 
-### Repository Setup
+### Repository Setup & Documentation
 
 - [x] Created public GitHub repository named `DevTrack`.
 - [x] Cloned the repository using GitHub Desktop.
-- [x] Created the initial local project workspace.
+- [x] Created and maintained `PRD.md`, `architecture.md`, `rules.md`, `phases.md`, `design.md`, and `memory.md`.
+- [x] Configured `.gitignore` (root, `client/`, `server/`) excluding `node_modules/`, `.env`, and `.env.*` while preserving `!.env.example`.
+- [x] Created `docs/CODE0_USAGE.md` (`2026-12-26` snapshot; kept untouched until after submission).
+- [x] Committed and pushed Phases 1–5 application implementation on `main` (`5c2e26e`, 73 files).
+- [ ] Verify Code0 extension installation in VS Code *(remains unchecked pending explicit verification)*.
 
-### Project Documentation
+### Phase 1 — Foundation & Local Database
 
-- [x] Created `PRD.md`.
-- [x] Committed `PRD.md`.
-- [x] Pushed `PRD.md` to GitHub.
+- [x] React 19 + Vite 8 frontend shell, Tailwind CSS v4 (`@tailwindcss/vite`), `@layer base` reset rules, dark-first `dt-*` CSS tokens.
+- [x] React Router DOM v7 routes (`/login`, `/register`, `/`, `/projects`, `/projects/:id`, `/tasks`, `/activity`, `/settings`, `*` → `/`).
+- [x] Axios API service (`client/src/services/api.js`) with `VITE_API_URL` fallback (`http://localhost:5000/api`) and `withCredentials: true`.
+- [x] Environment templates created (`client/.env.example`, `server/.env.example`).
+- [x] Full documented frontend and backend folder structures created (including `client/src/components/dashboard/` and `server/tests/`).
+- [x] Express 5 + ES Modules backend running against **local MongoDB** with `GET /api/health` returning `200 OK`.
+- [x] Credentialed CORS HTTP headers and preflight verified (`2026-12-27`: `GET /api/health` `200 OK`, `OPTIONS` `204 No Content`, `Access-Control-Allow-Origin: http://localhost:5173`, `Access-Control-Allow-Credentials: true`).
+- [x] All four Mongoose schemas defined and aligned (`User`, `Project`, `Task`, `Activity`), with temporary validation checks passing.
+- [x] `User` schema protects `password` and `authVersion` with `select: false` and strips both in `toJSON`.
+- [x] `server/src/server.js` handles Express 5 `app.listen()` bind errors safely (logs sanitized `{ name, code }`, sets `process.exitCode = 1`, disconnects Mongoose cleanly instead of printing a misleading success message).
+- [ ] **Unresolved:** MongoDB Atlas connectivity fails with `{ name: 'Error', code: 'ECONNREFUSED' }` on this host (local MongoDB is verified for development and automated tests).
 
-### Product Decisions
+### Phase 2 — Authentication & Authorization
 
-- [x] Selected DevTrack as the project.
-- [x] Defined the target audience as individual developers and small development teams.
-- [x] Selected the MERN stack.
-- [x] Defined the core product features.
-- [x] Established an incremental development approach.
+- [x] Backend auth API (`/api/auth/csrf`, `/register`, `/login`, `/logout`, `/me`) using `bcryptjs` (`^3.0.3`), HS256-pinned JWT in `HttpOnly` cookies, strict `JWT_EXPIRES_IN` unit parsing (`s|m|h|d|w`), `authVersion` revocation on logout, and strict 24-hex ObjectId subject validation.
+- [x] Double-submit CSRF protection (`csrf-csrf`) with domain-separated per-session identities (`auth:` / `anon:`), random anonymous session cookies (`devtrack_csrf_sid` / `__Host-devtrack_csrf_sid`), and rotation on register/login/logout.
+- [x] Rate limiting (`express-rate-limit`) on login and registration (`10` attempts / `15m` per IP).
+- [x] Fail-closed isolated test DB guard in test suites (`MONGODB_URI` + distinct `MONGODB_TEST_URI` containing `test` segment + distinct `JWT_SECRET`/`CSRF_SECRET`).
+- [x] Frontend `AuthContext`, `useAuth`, `authService`, `ProtectedRoute`, `PublicOnlyRoute`, `LoginPage`, `RegisterPage` (72 UTF-8 byte password check; `confirmPassword` never sent), `ProfilePage` (`/settings`), `Sidebar` user profile/logout, and `TopNavigation` initials.
+- [x] Axios interceptor attaches `X-CSRF-Token` on mutations, retries once only on exact `403` `'Invalid CSRF token.'`, and excludes all `/auth/*` endpoints from global `401` redirects.
+- [x] Verified: `server/tests/auth.test.js` (9/9 passed); user-reported manual browser verification (register, refresh persistence, logout, redirect after logout, valid login, `/settings`, invalid password error `Invalid email or password.`).
 
-### Partial Phase 1 Progress — Frontend Foundation
+### Phase 3 — Project Management
 
-*(Recorded as Phase 1 foundation progress while Phase 0 remains open and Phase 1 is not yet closed.)*
+- [x] `Project` schema updated with `PROJECT_STATUSES = ['Active', 'On Hold', 'Completed', 'Archived']` (default `'Active'`), `members` default `[]`, `name` (2–100 chars), `description` (≤1,000 chars), and `owner` / `members` indexes.
+- [x] Reusable `server/src/utils/permissions.js` (`isProjectOwner`, `isProjectMember`, `canAccessProject`).
+- [x] Backend Project API (`GET/POST /api/projects`, `GET/PUT/DELETE /api/projects/:id`) with strict `matchedData(req)` validation, owner-only mutations, read-only member access, regex-escaped search, status filtering, mass-assignment protection, and single-query `Task.aggregate()` `taskStats` (`total`, `completed`, `progress`).
+- [x] **Archive & restore only:** `DELETE /api/projects/:id` archives (preserves project and linked tasks); restore uses `PUT /api/projects/:id` `{ status: 'Active' }`. No permanent project deletion.
+- [x] Shared frontend utilities/primitives created (`constants.js`, `formatDate.js` with UTC-safe deadlines, `Badge`, `StatusMessage`, `Modal`, `ConfirmDialog`).
+- [x] `projectService.js`, `ProjectCard`, `ProjectFormModal` (edit status options restricted to `Active`/`On Hold`/`Completed`; hidden when editing archived project), `ProjectsPage` (default filter `All statuses`, debounced search), and `ProjectDetailsPage` (`/projects/:id`).
+- [x] Verified: `server/tests/project.test.js` (7/7 passed); frontend ESLint & build passed; user-reported Phase 3 browser checks passed.
 
-- [x] DevTrack frontend shell and dashboard placeholder implemented (`client/src/App.jsx`, `client/src/pages/DashboardPage.jsx`).
-- [x] Sidebar and top navigation implemented (`client/src/components/layout/Sidebar.jsx`, `client/src/components/layout/TopNavigation.jsx`).
-- [x] Dark-first styling and CSS design tokens retained (`client/src/index.css`, `client/src/App.css`).
-- [x] Tailwind CSS v4 configured through the Vite plugin (`@tailwindcss/vite` and `tailwindcss` `^4.3.5` in `client/package.json`, registered in `client/vite.config.js`, `@import "tailwindcss";` and `@theme inline` `--color-dt-*` / `--shadow-dt-*` token mappings in `client/src/index.css`).
-- [x] Global reset/base rules moved into Tailwind `@layer base` in `client/src/index.css`. *(Latest styling inspection after the CSS layering change has NOT been performed.)*
-- [x] React Router DOM configured (`react-router-dom` `^7.18.8`, `<BrowserRouter>` in `client/src/main.jsx`, nested `<AppLayout />` routes in `client/src/App.jsx` for `/`, `/projects`, `/tasks`, `/activity`, and `/settings`, with `*` redirecting to `/`).
-- [x] Browser navigation through `/`, `/projects`, `/tasks`, `/activity`, and `/settings` (and unknown-route redirect to `/`) manually checked and reported working.
-- [x] Axios service created (`axios` `^1.23.0`, `client/src/services/api.js`) with `VITE_API_URL` fallback (`http://localhost:5000/api`) and `withCredentials: true`.
-- [x] Environment templates created with safe placeholder values (`client/.env.example`, `server/.env.example`).
-- [x] Reusable layout components and placeholder pages added (`client/src/components/layout/AppLayout.jsx`, `client/src/components/common/Icon.jsx`, `client/src/pages/PlaceholderPage.jsx`).
-- [x] Full documented frontend folder structure created (`components/common/`, `components/layout/`, `components/dashboard/`, `components/projects/`, `components/tasks/`, `pages/`, `context/`, `hooks/`, `services/`, `utils/`).
-- [x] Existing npm `package-lock.json` files preserved (`client/package-lock.json`, `server/package-lock.json`); `client/pnpm-lock.yaml` added.
-- [x] Frontend production build and lint passed after the Phase 1 changes (reported verified; not re-run during this documentation update).
-- [x] Frontend development server started successfully (reported verified; not re-run during this documentation update).
-- [x] `App.css` import present in `client/src/App.jsx` (reported by user as previously missing and fixed; prior diff not independently inspected in this session).
-- [x] Earlier browser screenshot reported by user confirming that styling rendered correctly before the `@layer base` change (screenshot not independently inspected in this session).
+### Phase 4 — Task Management
 
-### Partial Phase 1 Progress — Backend and Local Database Verification
+- [x] `Task` schema updated with `TASK_STATUSES` (`Todo`, `In Progress`, `In Review`, `Completed`, default `'Todo'`), `TASK_PRIORITIES` (`Low`, `Medium`, `High`, `Urgent`, default `'Medium'`), `title` (2–150 chars), `description` (≤2,000 chars), compound indexes (`project + status`, `project + priority`, `project + dueDate`). Existing `assignedTo` field retained unused for deferred assignment.
+- [x] Backend Task API (`GET/POST /api/tasks`, `GET/PUT/DELETE /api/tasks/:id`, `PATCH /api/tasks/:id/status`) with parent-project access checks, owner-or-creator delete rule, archived-project read-only guard (`409` on mutations, checked after `404`/`403`), UTC calendar-day `isOverdue`, whitelisted sorting (`createdAt`, `dueDate`, `updatedAt`), regex-escaped search, and optional field clearing (`description: ''`, `dueDate: null`).
+- [x] Frontend `taskService.js`, `TaskCard` (quick status selector, badges, overdue indicator never on `Completed`), `TaskFilters`, `TaskFormModal` (no assignment UI), `TasksPage` (`/tasks`, grouped by project), `ConfirmDialog` `danger` variant, and live integration in `ProjectDetailsPage` (re-fetching `taskStats` without duplicate task fetches).
+- [x] Verified: `server/tests/task.test.js` (7/7 passed); frontend ESLint & build passed; user-confirmed populated-task browser verification (create, edit, status changes, filtering, searching, sorting, and deletion).
 
-*(Recorded as verified against **local MongoDB** only — MongoDB Atlas connectivity and full Phase 1 closure remain pending.)*
+### Phase 5 — Dashboard & Application Integration (MUST)
 
-- [x] Backend Mongoose schema files inspected and aligned with `architecture.md`:
-  - `User` (`server/src/models/User.js`) — `name`, `email` (unique, lowercase, trim, regex validation), `password`, `timestamps: true`. *(Note: `password` does not yet have `select: false`.)*
-  - `Project` (`server/src/models/Project.js`) — `name`, `description`, `owner` (`ObjectId` ref `User`), `members` (`[ObjectId]` ref `User`), `status`, `deadline`, `timestamps: true`.
-  - `Task` (`server/src/models/Task.js`) — `title`, `description`, `project` (`ObjectId` ref `Project`), `createdBy` (`ObjectId` ref `User`), `assignedTo` (`ObjectId` ref `User`), `status` enum, `priority` enum, `dueDate`, `timestamps: true`.
-  - `Activity` (`server/src/models/Activity.js`) — `project` (`ObjectId` ref `Project`), `user` (`ObjectId` ref `User`), `task` (`ObjectId` ref `Task`), `action` enum (7 actions), `details`, `timestamps: { createdAt: true, updatedAt: false }`.
-- [x] Schema metadata verification previously performed for specific fields and references (reported by user).
-- [x] Backend startup succeeded using **local MongoDB**, and MongoDB connected successfully (reported verified; not re-run during this documentation update).
-- [x] `GET /api/health` returned the documented successful response (reported verified; not re-run during this documentation update).
-- [x] Temporary Mongoose validation checks passed for all four models (`User`, `Project`, `Task`, `Activity`), including valid/invalid fields and populated references (reported verified).
-- [x] Temporary validation records and validation script cleaned up (reported completed).
-- [x] Backend CORS configuration updated to include `credentials: true` while preserving the existing `clientUrl` origin (`server/src/app.js` line 9: `cors({ origin: clientUrl, credentials: true })`); Axios client retains `withCredentials: true` (`client/src/services/api.js` line 5).
-- [ ] **Unverified / pending:** Styling inspection after the `@layer base` CSS layering change.
-- [ ] **Unverified / pending:** Credentialed cross-origin CORS runtime testing.
-- [ ] **Unresolved:** MongoDB Atlas connectivity (still fails with `{ name: 'Error', code: 'ECONNREFUSED' }`; local MongoDB is currently the verified development database).
+- [x] Backend `GET /api/dashboard/stats` (`dashboardService`, `dashboardController`, `dashboardRoutes`) using a single `$facet` aggregation scoped to accessible projects, returning `totalProjects`, `archivedProjects`, `totalTasks`, `completedTasks`, `pendingTasks` (`Todo` + `In Review`), `inProgressTasks`, `overdueTasks`, `overallProgress`, top 5 `recentProjects` (with `taskStats`), and top 5 `recentTasks` (with `isOverdue`). Includes archived projects/tasks in overall totals; exposes no sensitive user fields.
+- [x] Frontend `dashboardService.js` and live `DashboardPage.jsx` (welcome panel, quick links, 6 stat cards, overall progress bar, recent projects/tasks, Refresh button, loading/empty/error states).
+- [x] Removed the hardcoded `0` Tasks badge from `client/src/components/layout/Sidebar.jsx`.
+- [x] Verified: `server/tests/dashboard.test.js` (4/4 passed; total backend suite **4 files, 27/27 passed**), frontend ESLint & Vite build passed, and live browser verification after backend restart passed (stats matched `1` Active project / `0` tasks, quick links & project details navigation worked, Refresh & reload persistence worked, Sidebar badge gone, `0` console errors).
 
-### Build Verification (`2026-12-26` — Historical Baseline)
+### Build Verification History (`2026-12-26` — Historical Baseline)
 
-*(Ran prior to installing Tailwind CSS v4, React Router DOM, and Axios; preserved as historical record.)*
-
-- [x] Command run: `corepack pnpm@10.6.5 --dir client run build`
-- [x] Exit code: `0`
-- [x] Vite version: `8.4.4`
-- [x] Modules transformed: `23`
-- [x] Build duration: `438ms`
-- [x] Output assets generated under `client/dist/`: `index.html` (`0.53 kB`), `assets/index-CrZ0paEc.css` (`12.85 kB`), `assets/index-BW81gnmr.js` (`227.77 kB`).
-- [x] Non-blocking warning observed: `pnpm` logged `EPERM: operation not permitted` while reading `[local npm configuration path]`.
-
-Note: Automated test suites (Vitest, Supertest, React Testing Library), post-layering visual styling inspection, credentialed cross-origin CORS runtime checks, and MongoDB Atlas connectivity have **not** been verified.
+- `corepack pnpm@10.6.5 --dir client run build`: exit `0`, Vite `8.4.4`, `23` modules, `438ms`, non-blocking `.npmrc` `EPERM` warning reading `[local npm configuration path]`.
 
 ## 4. Documentation Status
 
 | Document | Purpose | Status |
 |---|---|---|
-| `PRD.md` | Product requirements | Created and pushed |
-| `architecture.md` | Technical architecture | Exists locally (commit/push status not verified; contains known mismatches — see Section 10) |
-| `rules.md` | AI coding rules | Exists locally (commit/push status not verified) |
-| `phases.md` | Development roadmap | Exists locally; Phase 0 and Phase 1 checkboxes synchronized (`2026-12-27`; remote push status not verified) |
-| `design.md` | Design system | Exists locally (commit/push status not verified) |
-| `memory.md` | Project memory | Exists locally; updated with Phase 1 frontend foundation, local MongoDB verification, and remaining limitations (`2026-12-27`) |
-| `AGENTS.md` | Antigravity agent instructions | Exists locally (added `2026-12-26`; commit/push status not verified) |
-| `docs/CODE0_USAGE.md` | AI usage evidence | Exists locally (`2026-12-26` snapshot; predates the `2026-12-27` Phase 1 updates; documents 5 Code0 activities with Activity 1 marked incomplete/unchecked; remote push status not verified) |
-
-Update each status only after verifying the actual file and repository state.
+| `PRD.md` | Product requirements | Committed and pushed |
+| `architecture.md` | Technical architecture | Committed and pushed (notes `bcrypt` vs. installed `bcryptjs`) |
+| `rules.md` | AI coding rules | Committed and pushed |
+| `phases.md` | Development roadmap | Synchronized with Phases 1–5 (`2026-12-27`, local edits pending commit) |
+| `design.md` | Design system | Committed and pushed |
+| `memory.md` | Project memory | Synchronized with Phases 1–5 (`2026-12-27`, local edits pending commit) |
+| `README.md` | Repository overview & setup | Updated with Phases 1–5 status, setup, API, tests, and limitations (`2026-12-27`, local edits pending commit) |
+| `docs/CODE0_USAGE.md` | Code0 usage evidence | Committed and pushed (`2026-12-26` snapshot; untouched as instructed) |
 
 ## 5. Current Product Scope
 
-### Core Features
-
-The planned application includes:
-
-1. User registration and authentication.
-2. Dashboard with project and task statistics.
-3. Project creation and management.
-4. Task creation and management.
-5. Task status management.
-6. Task priority management.
-7. Task search and filtering.
-8. Project deadlines and task due dates.
-9. Basic project collaboration.
-10. Activity tracking.
-
-### Task Statuses
-
-- Todo
-- In Progress
-- In Review
-- Completed
-
-### Task Priorities
-
-- Low
-- Medium
-- High
-- Urgent
-
-### Target Users
-
-- Individual developers managing their own projects.
-- Small development teams collaborating on shared projects.
-
-The application should be useful for individual developers without requiring team collaboration.
+- **Implemented:** Auth & profile, Projects (CRUD + archive/restore + stats), Tasks (CRUD + status/priority/due dates/overdue/search/filter/sort), Live Dashboard & navigation.
+- **Deferred:** Project member management, task assignment, activity logging & `/activity` timeline, visual Kanban board, and optional deployment.
 
 ## 6. Technology Decisions
 
-The approved technology direction is:
-
 | Layer | Technology |
 |---|---|
-| Frontend | React.js |
-| Build Tool | Vite |
-| Backend | Node.js |
-| Backend Framework | Express.js |
-| Database | MongoDB |
-| ODM | Mongoose |
-| Language | JavaScript ES Modules |
-| Styling | Tailwind CSS |
-| Routing | React Router DOM |
-| HTTP Client | Axios |
-| Authentication | JWT and bcrypt |
-| API Testing | Postman |
-
-### Important Constraints
-
-- Use the MERN stack.
-- Use JavaScript, not TypeScript.
-- Keep frontend and backend separate.
-- Use MongoDB with Mongoose.
-- Follow the approved architecture.
-- Do not introduce unapproved dependencies.
-- Keep the implementation understandable and maintainable.
+| Frontend | React 19, Vite 8, Tailwind CSS v4, React Router DOM v7, Axios |
+| Backend | Node.js, Express 5, Mongoose 9, `bcryptjs`, `jsonwebtoken`, `csrf-csrf`, `express-validator`, `express-rate-limit` |
+| Database | MongoDB (local verified; Atlas unresolved) |
+| Language | JavaScript ES Modules (`.js` / `.jsx`) |
+| Package Manager | `pnpm` (`corepack pnpm@10.6.5`) |
+| Testing | Vitest, Supertest, ESLint |
 
 ## 7. Important Architecture Decisions
 
-### Decision 1 — MERN Stack
-
-- **Decision:** Use MongoDB, Express.js, React.js, and Node.js.
-- **Reason:** The assessment requires a functional MERN application.
-- **Impact:** All application functionality must use this stack.
-
-### Decision 2 — React with Vite
-
-- **Decision:** Use React.js with Vite.
-- **Reason:** Provides a straightforward frontend development environment.
-- **Impact:** Frontend code will live inside `client/`.
-
-### Decision 3 — JavaScript ES Modules
-
-- **Decision:** Use JavaScript throughout the application.
-- **Reason:** Maintain one consistent language and avoid unnecessary TypeScript complexity.
-- **Impact:** Do not create `.ts` or `.tsx` files.
-
-### Decision 4 — Express REST API
-
-- **Decision:** Use Express.js for backend APIs.
-- **Reason:** Separates frontend presentation from backend business logic.
-- **Impact:** Backend routes follow the documented REST API structure.
-
-### Decision 5 — MongoDB and Mongoose
-
-- **Decision:** Use MongoDB with Mongoose.
-- **Reason:** Provides document-based storage and schema validation.
-- **Impact:** Database models are maintained in the backend.
-
-### Decision 6 — JWT Authentication
-
-- **Decision:** Use JWT with bcrypt password hashing.
-- **Reason:** Provides authentication for protected API operations.
-- **Impact:** Authentication and authorization must be enforced by the backend.
-
-### Decision 7 — Dark-First Design
-
-- **Decision:** Use a modern dark developer SaaS visual style.
-- **Reason:** Establishes a consistent professional interface.
-- **Impact:** Follow the tokens and component rules in `design.md`.
+- **ADR-001–006, 008–010:** Followed per `architecture.md` (MERN, Vite, ES Modules, REST APIs, Mongoose, JWT in `HttpOnly` cookies, layered backend, React Context).
+- **Password hashing:** Backend uses `bcryptjs` (`^3.0.3`), diverging from `bcrypt` named in `architecture.md` (approved to remain unchanged).
+- **Project archive/restore:** `DELETE /api/projects/:id` archives rather than permanently deleting, keeping linked tasks intact.
+- **Express 5 compatibility:** All query/body/param access uses `matchedData(req, { locations: [...] })`; `app.listen()` explicitly handles the `error` argument.
 
 ## 8. Current Development Progress
 
 | Phase | Description | Status |
 |---|---|---|
-| Phase 0 | Repository and project setup | In progress — Current phase (root docs, `.gitignore`, and `docs/CODE0_USAGE.md` exist locally; Code0 VS Code availability and remote commit/push verification remain pending) |
-| Phase 1 | Application foundation and database | Substantial progress — NOT closed (frontend foundation, build/lint/dev server, route navigation, local MongoDB startup, `/api/health`, and temporary Mongoose model validation verified; Atlas connectivity, post-layering styling inspection, and runtime CORS verification pending) |
-| Phase 2 | Authentication and authorization | Not started |
-| Phase 3 | Project management | Not started |
-| Phase 4 | Task management | Not started |
-| Phase 5 | Dashboard and integration | Not started |
-| Phase 6 | Testing and security | Not started |
-| Phase 7 | Documentation and assessment | Not started |
-| Phase 8 | Deployment | Optional |
-
-Do not advance a phase until its definition of done in `phases.md` has been satisfied.
+| Phase 0 | Repository and project setup | Substantially complete *(Code0 VS Code check remains unchecked)* |
+| Phase 1 | Application foundation and database | Complete locally *(MongoDB Atlas connectivity remains unresolved)* |
+| Phase 2 | Authentication and authorization | Complete and verified (`auth.test.js` 9/9 + browser checks) |
+| Phase 3 | Project management | Complete and verified (`project.test.js` 7/7 + browser checks; archive/restore only) |
+| Phase 4 | Task management | Complete and verified (`task.test.js` 7/7 + lint/build + browser checks) |
+| Phase 5 | Dashboard and integration | MUST complete and verified (`dashboard.test.js` 4/4 + browser checks); `SHOULD` deferred |
+| Phase 6 | Testing, security, and bug fixing | In progress (automated backend tests passing; final wrap-up remaining) |
+| Phase 7 | Documentation and assessment prep | In progress (`README.md`, `memory.md`, `phases.md` updated locally) |
+| Phase 8 | Deployment | Optional / not started |
 
 ## 9. Current Next Steps
 
-### Unverified Phase 0 Requirements (Current Phase)
-
-1. Confirm commit/push status of all six context documents, `AGENTS.md`, `docs/CODE0_USAGE.md`, and updated documentation to the public GitHub repository (and confirm public accessibility).
-2. Verify Code0 extension installation and availability in VS Code.
-3. Review overall repository structure before closing Phase 0.
-
-### Remaining Phase 1 Verification & Follow-Up Items
-
-1. Inspect frontend styling visually after moving global reset/base rules into Tailwind `@layer base`.
-2. Runtime-test credentialed cross-origin CORS behavior (`server/src/app.js` `credentials: true` with `client/src/services/api.js` `withCredentials: true`).
-3. Resolve MongoDB Atlas connectivity (currently unresolved `{ name: 'Error', code: 'ECONNREFUSED' }`; local MongoDB is the verified development database) and verify against Atlas if required to close Phase 1.
-4. Resolve pending backend foundation details before production/Phase 2: `morgan` in `devDependencies` (`server/package.json`), `"main": "index.js"` entry mismatch, `User.password` missing `select: false`, and the `bcrypt` vs. `bcryptjs` discrepancy (requires explicit approval).
-5. Decide on a single package manager/lockfile strategy for `client/` (`client/package-lock.json` is stale vs. `client/pnpm-lock.yaml`).
-6. Confirm all Phase 1 acceptance criteria in `phases.md` (and Phase 0 prerequisites) before marking Phase 1 complete.
+1. Review and commit updated `README.md`, `memory.md`, and `phases.md` (and push manually).
+2. Perform final submission hygiene checks (keep `.code0/`, `AGENTS.md`, `client/README.md`, unused Vite starter assets, and `server/package-lock.json` excluded unless explicitly decided otherwise).
+3. Decide whether to fix `server/package.json` (`morgan` in `devDependencies`, `"main": "index.js"`) and stale tracked `client/package-lock.json` before final submission.
+4. Optionally capture final screenshots for `README.md` and run a populated-task Dashboard visual check if tasks are added to the demo workspace.
+5. Verify Code0 extension availability in VS Code when ready to close Phase 0.
 
 ## 10. Known Issues and Risks
 
-### Current Issues
+- **MongoDB Atlas connectivity unresolved:** Fails with `{ name: 'Error', code: 'ECONNREFUSED' }` (Node.js `dns.getServers()` reports `127.0.0.1` while Windows SRV and TCP `27017` checks succeed). Local MongoDB is verified for development and tests.
+- **Backend package metadata:** `morgan` (`^1.12.1`) remains in `devDependencies` though unconditionally imported in `server/src/app.js`; `server/package.json` `"main"` is `"index.js"` instead of `"src/server.js"`.
+- **Password hashing dependency mismatch:** `architecture.md` specifies `bcrypt`, while `server/package.json` uses `bcryptjs` (`^3.0.3`).
+- **Dual lockfiles:** Active pnpm lockfiles exist (`client/pnpm-lock.yaml`, `server/pnpm-lock.yaml`, both committed in `5c2e26e`). Stale `client/package-lock.json` remains tracked, and untracked `server/package-lock.json` remains on disk.
+- **Deferred `SHOULD` features:** Project member management, task assignment (`assignedTo`), activity tracking (`/activity` placeholder), and visual Kanban board are intentionally deferred.
+- **Populated recent-task Dashboard visual check:** Test account had `0` tasks during Phase 5 browser verification, so populated recent-task cards/overdue badges on the Dashboard itself were verified via `dashboard.test.js` and Phase 4 `/tasks` browser checks rather than on `/` directly.
+- **Minor Dashboard error-fallback UX:** If `GET /api/dashboard/stats` fails on initial load, the error banner with `Retry` renders above default `0` fallback stat cards.
+- **No frontend unit-test suite:** Frontend verification relies on ESLint, Vite build, and manual browser checks.
+- **Non-blocking `.npmrc` warning:** `pnpm` previously logged `EPERM` reading `[local npm configuration path]`; non-blocking.
+- **Documentation drift (minor):** `architecture.md` Section 15 lists root `.env.example` and root `package.json` (actual templates are `client/.env.example` and `server/.env.example`; no root `package.json`). `design.md` Section 16 examples use `bg-primary` rather than `--color-dt-primary`.
+- **Low-severity deferred auth hardening notes (from Milestone 1 review):** Untrimmed secret comparison, `registerUser` DB write before `JWT_EXPIRES_IN` validation, module-load `isProductionAtInit` vs. per-call `NODE_ENV` check; minor low-priority frontend polish items (in-flight forced CSRF refresh edge case, duplicated `getSafeRedirectPath`/`getInitials` helpers, `role="img"` on top-nav avatar).
 
-- **Phase 0/repo mismatch:** Phase 0 remains the current phase with unverified items (Code0 VS Code check and remote GitHub push/public accessibility verification), while Phase 1 frontend and local backend/database foundation items are now largely implemented and verified locally.
-- **Assessment deadline passed (for review):** `memory.md` and `phases.md` record `18 December 2026, 3:05 PM IST`, which has passed as of `2026-12-27`. Flagged for user review; deadline left unchanged.
-- **MongoDB Atlas connectivity unresolved:** Backend startup fails against Atlas with `{ name: 'Error', code: 'ECONNREFUSED' }` (Node.js `dns.getServers()` reports `127.0.0.1` while Windows SRV and TCP `27017` checks succeed). Local MongoDB is currently the verified development database.
-- **Post-layering styling inspection pending:** Browser route navigation was manually checked, but visual styling inspection after moving global reset/base rules into Tailwind `@layer base` (`client/src/index.css`) has **not** been performed.
-- **Credentialed CORS runtime test pending:** `server/src/app.js` now sets `credentials: true` alongside Axios `withCredentials: true`, but cross-origin credentialed requests have **not** been runtime-tested.
-- **Backend foundation details still open:** `morgan` (`^1.12.1`) remains in `devDependencies` though unconditionally imported in `server/src/app.js`; `server/package.json` `"main"` is `"index.js"` instead of `"src/server.js"`; `User.password` lacks `select: false`.
-- **No automated tests verified:** Automated test suites (Vitest, Supertest, React Testing Library) are not installed or verified.
-- **Password hashing dependency mismatch:** `architecture.md` and `memory.md` specify `bcrypt`, while `server/package.json` currently has `bcryptjs` (`^3.0.3`). Do not change dependencies or auth implementation without explicit approval.
-- **Vite version detail:** `client/package.json` declares `"vite": "^8.4.3"`, the historical `2026-12-26` build used Vite `8.4.4`, and the new `client/pnpm-lock.yaml` resolves `vite` to `8.4.6`.
-- **Dual lockfiles in `client/`:** Both the preserved npm `client/package-lock.json` (now stale relative to `client/package.json`) and the newly generated `client/pnpm-lock.yaml` exist in `client/`, while `server/` uses `server/package-lock.json`. Mixing npm and pnpm previously triggered a pnpm `node_modules/.ignored` relocation warning (low local tooling risk; ignored by Git).
-- **Non-blocking `.npmrc` warning:** During the `2026-12-26` pnpm build, `EPERM` occurred while reading `[local npm configuration path]`; it did not fail the build.
-- **Documentation drift:** `architecture.md` Section 15 lists root `.env.example` (vs. `server/.env.example` in Section 6 and the actual `client/.env.example` + `server/.env.example` files) and root `package.json` (absent). `design.md` Section 16 examples use `bg-primary` rather than the `--color-dt-*` token namespace in `client/src/index.css`.
-- **Minor frontend follow-ups:** `Sidebar.jsx` uses `<button onClick>` + `useNavigate()` instead of semantic `<NavLink>`, and displays a hardcoded `0` Tasks badge while data is not connected.
+## 11. Failed Approaches & Technical Lessons
 
-### Project Risks
-
-- Limited assessment development time.
-- Potential scope expansion.
-- Incomplete implementation of optional collaboration features.
-- Authentication cookie and CORS configuration complexity.
-- Insufficient time for automated testing if implementation is delayed.
-
-### Risk Management
-
-- Prioritize MUST features.
-- Complete one phase at a time.
-- Avoid unnecessary dependencies.
-- Verify each feature before continuing.
-- Keep optional features out of the critical development path.
-- Prioritize a working local demonstration over optional deployment.
-
-## 11. Failed Approaches
-
-No failed implementation approaches have been recorded yet.
-
-Record genuine failed approaches here as development progresses.
-
-For each entry, document:
-
-- **Attempted:** What was tried.
-- **Problem:** Why it did not work.
-- **Resolution:** What replaced it.
-- **Lesson:** What should be avoided in future development.
-
-Do not invent failures or technical history.
+- **Express 5 `app.listen()` silent bind error swallowing:**
+  - **Problem:** `app.listen(port, () => console.log(...))` ignored the `error` argument passed by Express 5's `server.once('error', done)`, printing a misleading `"listening on port 5000"` message while MongoDB sockets kept the process alive with zero listening sockets.
+  - **Resolution:** Updated `server/src/server.js` to inspect `error`, log sanitized `{ name, code }` diagnostics, set `process.exitCode = 1`, and disconnect Mongoose cleanly.
+- **`express-validator` `.optional({ values: 'null' })` + `matchedData()` stripping `null`:**
+  - **Problem:** `matchedData(req)` omits fields marked `.optional({ values: 'null' })` when the client sends `null`, which would silently break clearing `deadline`/`dueDate` and `description`.
+  - **Resolution:** Used `.optional()` with explicit custom validators accepting `null` in `projectValidators.js` and `taskValidators.js`.
+- **Rate limiter `429` inside `project.test.js`:**
+  - **Problem:** Calling `registerSession()` in every test exceeded `registerRateLimit` (`10` per `15m` per IP), causing tests 6–7 to fail with `429`.
+  - **Resolution:** Reused 3 shared authenticated sessions (`owner`, `member`, `outsider`) registered once in `beforeAll` across `project.test.js`, `task.test.js`, and `dashboard.test.js` without weakening production rate limits.
+- **Stale running backend process causing `404 Route not found` on `/api/dashboard/stats`:**
+  - **Problem:** Because the backend was running under `node src/server.js` (not `nodemon`), it did not pick up the newly mounted `/api/dashboard` route until restarted.
+  - **Resolution:** Stopped the old backend process and restarted `corepack pnpm@10.6.5 --dir server run start`; Dashboard verification then passed.
 
 ## 12. Code0 Usage Tracking
 
-The assessment requires evidence of 3–5 genuine development activities where Code0 contributed.
-
-Record actual activities in:
-
-`docs/CODE0_USAGE.md`
-
-Each activity should include:
-
-1. Development task.
-2. Code0 suggestion or implementation.
-3. Changes made.
-4. Independent verification performed.
-5. Final outcome.
-
-Do not claim Code0 was responsible for work that was not actually performed using Code0.
+Genuine Code0 activities are documented in `docs/CODE0_USAGE.md` (`2026-12-26` snapshot; not modified during Phases 2–5). Never fabricate Code0 history or attribute work from other tools to Code0.
 
 ## 13. Important AI Instructions
 
-Every AI coding session must:
-
-1. Read all six context documents.
-2. Inspect existing code before making changes.
-3. Check the current phase in this file.
-4. Follow the approved architecture and coding rules.
-5. Implement only the requested task.
-6. Ask before destructive changes or unapproved dependencies.
-7. Test affected functionality.
-8. Report actual verification results.
-9. Update this document after significant verified work.
-
-### Memory Update Rules
-
-- Keep completed and pending tasks accurate.
-- Record important decisions and their reasons.
-- Record real bugs and their resolutions.
-- Do not remove useful historical decisions.
-- Do not record secrets or credentials.
-- Do not mark untested functionality as verified.
-- Keep the current status concise and up to date.
+Every AI coding session must read all six context documents, inspect existing code, respect approval boundaries, run only explicitly authorized verification commands, never inspect `.env` secrets, and report actual results honestly.
 
 ## 14. Changelog
 
 | Date | Change |
 |---|---|
-| 2026-12-15 | Received Frigga Cloud Software Developer Intern practical assessment. |
-| 2026-12-15 | Selected DevTrack as the assessment project. |
-| 2026-12-17 | Created public GitHub repository and cloned it locally. |
-| 2026-12-17 | Created, committed, and pushed PRD.md. |
-| 2026-12-17 | Started preparing the remaining project context documents. |
-| 2026-12-26 | Created root `AGENTS.md` to enforce DevTrack documentation, phase, approval, and verification rules. |
-| 2026-12-26 | Verified frontend production build (`corepack pnpm@10.6.5 --dir client run build`, exit code `0`, Vite `8.4.4`, 23 modules, `438ms`, non-blocking `.npmrc` `EPERM` warning). |
-| 2026-12-26 | Updated `memory.md` to record partial Phase 1 frontend foundation progress, build verification, and remaining incomplete work while keeping Phase 0 as the current phase (Phase 1 incomplete; tests and backend/MongoDB not verified). |
-| 2026-12-27 | Synchronized `memory.md` and `phases.md` with verified Phase 1 frontend foundation progress (Tailwind CSS v4 via Vite plugin, `@layer base` reset rules, React Router DOM routes & manual route check, Axios service, `client/.env.example`, `server/.env.example`, `components/dashboard/`, `client/pnpm-lock.yaml`, reported passing build/lint/dev server), local MongoDB backend startup, `/api/health`, temporary Mongoose model validation & cleanup, and `cors({ credentials: true })`. Recorded pending limitations (post-layering styling inspection, runtime credentialed CORS test, unresolved MongoDB Atlas connectivity, and open Phase 0/Phase 1 items). |
+| 2026-12-15 | Received Frigga Cloud Software Developer Intern practical assessment and selected DevTrack. |
+| 2026-12-17 | Created public GitHub repository, cloned locally, pushed `PRD.md`, started context docs. |
+| 2026-12-26 | Created root `AGENTS.md` and `docs/CODE0_USAGE.md` snapshot; verified historical frontend production build (`Vite 8.4.4`, `438ms`). |
+| 2026-12-27 | Completed Phase 1 frontend/backend foundation checks against local MongoDB, including credentialed CORS HTTP headers/preflight. |
+| 2026-12-27 | Completed Phase 2 backend auth remediation (`authCookie`, `csrfProtection`, `authController`, `authValidators`, `authMiddleware`, `auth.test.js` 9/9 passed) and frontend auth (`AuthContext`, `useAuth`, `authService`, `api.js` CSRF/401 interceptors, `LoginPage`, `RegisterPage`, `ProfilePage`, `ProtectedRoute`, `PublicOnlyRoute`, `Sidebar`, `TopNavigation`). Fixed Express 5 `app.listen()` error handling in `server/src/server.js`. Manual auth browser checks passed. |
+| 2026-12-27 | Completed Phase 3 Project Management backend (`Project.js`, `permissions.js`, `projectValidators`, `projectService`, `projectController`, `projectRoutes`, `project.test.js` 7/7 passed with shared `beforeAll` sessions; archive/restore only) and frontend (`constants`, `formatDate`, `Badge`, `StatusMessage`, `Modal`, `ConfirmDialog`, `projectService`, `ProjectCard`, `ProjectFormModal`, `ProjectsPage`, `ProjectDetailsPage`, `AppLayout`, `Icon`). Lint, build, and browser checks passed. |
+| 2026-12-27 | Completed Phase 4 Task Management backend (`Task.js`, `taskValidators`, `taskService`, `taskController`, `taskRoutes`, `task.test.js` 7/7 passed; archived read-only `409`, owner/creator delete) and frontend (`taskService`, `TaskCard`, `TaskFilters`, `TaskFormModal`, `TasksPage`, `ConfirmDialog` danger variant, live integration in `ProjectDetailsPage`). Lint, build, and populated-task browser checks passed. |
+| 2026-12-27 | Completed Phase 5 Dashboard & Integration MUST (`dashboardService`, `dashboardController`, `dashboardRoutes`, `dashboard.test.js` 4/4 passed — total **27/27** backend tests passing; `client/src/services/dashboardService.js`, live `DashboardPage.jsx`, removed hardcoded `0` Tasks badge in `Sidebar.jsx`). Restarted backend and passed live Dashboard browser verification. |
+| 2026-12-27 | Committed and pushed Phases 1–5 application code, configs, `pnpm-lock.yaml` files, and all 4 backend test suites to `main` (`5c2e26eaef5756853a903f581a02ce796b50eca5`, 73 files). |
+| 2026-12-27 | Updated `README.md`, `memory.md`, and `phases.md` to accurately reflect Phases 1–5 status, verified tests, `28 December 2026` deadline, `bcryptjs`, deferred features, and open limitations (`docs/CODE0_USAGE.md` untouched). |
 
 ---
 
 ## Final Principle
 
-`memory.md` must always represent the actual state of DevTrack.
-
-It is not a wish list or a record of what AI intends to build.
-
-It is the source of truth for what has been completed, what is in progress, what remains pending, and why important technical decisions were made.
+`memory.md` must always represent the actual state of DevTrack — verified facts, real limitations, and honest progress.

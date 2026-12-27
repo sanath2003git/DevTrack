@@ -6,7 +6,7 @@
 >
 > **Technology:** MongoDB, Express.js, React.js, Node.js (MERN)
 >
-> **Assessment Deadline:** 18 December 2026, 3:05 PM IST
+> **Assessment Deadline:** 28 December 2026
 
 ## Development Strategy
 
@@ -50,8 +50,8 @@ Advanced collaboration, integrations, and deployment must not delay the working 
 - [x] Create `design.md`.
 - [x] Create `memory.md`.
 - [x] Create `docs/CODE0_USAGE.md`.
-- [ ] Review and commit the context documents. *(Remote push status of all documents other than `PRD.md` and latest updates remains unverified.)*
-- [ ] Verify Code0 extension installation. *(Pending direct verification in VS Code.)*
+- [x] Review and commit the context documents. *(Initial context docs pushed in 8da657f; latest README.md, memory.md, and phases.md updates pending commit.)*
+- [ ] Verify Code0 extension installation. *(Remains unchecked pending explicit verification in VS Code.)*
 - [x] Configure the initial `.gitignore`. *(Root `.gitignore`, `client/.gitignore`, and `server/.gitignore` exclude `node_modules/`, `.env`, and `.env.*` while preserving `!.env.example`.)*
 
 ### Dependencies
@@ -89,30 +89,30 @@ A documented and organized project repository ready for implementation.
 
 - [x] Initialize React using Vite.
 - [x] Configure the JavaScript environment.
-- [x] Configure Tailwind CSS. *(Tailwind CSS v4 configured via `@tailwindcss/vite` plugin; global reset/base rules moved into `@layer base`. Visual styling inspection after the `@layer base` change remains pending.)*
-- [x] Install React Router DOM and Axios after approval. *(Routes configured for `/`, `/projects`, `/tasks`, `/activity`, `/settings`, and `*` → `/`; Axios service configured with `VITE_API_URL` fallback and `withCredentials: true`.)*
+- [x] Configure Tailwind CSS. *(Tailwind CSS v4 configured via `@tailwindcss/vite` plugin; global reset/base rules moved into `@layer base` and live pages verified in browser.)*
+- [x] Install React Router DOM and Axios after approval. *(Routes configured for `/login`, `/register`, `/`, `/projects`, `/projects/:id`, `/tasks`, `/activity`, `/settings`, and `*` → `/`; Axios service configured with `VITE_API_URL` fallback, `withCredentials: true`, CSRF sync, and global `401` handling.)*
 - [x] Create the initial frontend folder structure. *(Includes `client/src/components/dashboard/`.)*
 - [x] Create the main application entry point.
-- [x] Verify the frontend runs locally. *(Build, lint, dev server startup, and manual browser navigation through the required routes reported working; styling inspection after the `@layer base` change remains pending.)*
+- [x] Verify the frontend runs locally. *(ESLint, Vite production build, dev server, and browser navigation verified.)*
 
 **Backend — MUST**
 
 - [x] Initialize the Node.js project. *(Note: `server/package.json` still lists `"main": "index.js"` and `morgan` under `devDependencies`.)*
-- [x] Configure Express.js. *(Startup verified against local MongoDB.)*
+- [x] Configure Express.js. *(Express 5.3.0 startup verified against local MongoDB, including `app.listen()` error handling in `server/src/server.js`.)*
 - [x] Configure ES Modules.
-- [ ] Create the backend folder structure. *(Pending verification of all documented subdirectories under `server/src/` and `server/tests/`; `config/` and `models/` exist and are verified.)*
+- [x] Create the backend folder structure. *(All documented subdirectories under `server/src/` and `server/tests/` exist and are pushed in `5c2e26e`.)*
 - [x] Configure environment variables. *(`dotenv/config` loaded in `server/src/app.js`; `server/.env.example` and `client/.env.example` created with placeholder values.)*
-- [x] Configure CORS and JSON middleware. *(`cors({ origin: clientUrl, credentials: true })` and `express.json()` configured in `server/src/app.js`; credentialed cross-origin CORS runtime behavior has NOT been tested yet.)*
-- [x] Create a basic health-check endpoint. *(`GET /api/health` returned the documented successful response against local MongoDB.)*
+- [x] Configure CORS and JSON middleware. *(`cors({ origin: clientUrl, credentials: true })` and `express.json()` configured in `server/src/app.js`; credentialed CORS HTTP headers/preflight and full browser cookie/auth exchange verified.)*
+- [x] Create a basic health-check endpoint. *(`GET /api/health` returned `200` `{"success":true,"message":"Server is healthy","data":{"status":"ok"}}`.)*
 - [ ] Connect the backend to MongoDB Atlas using Mongoose. *(**Local MongoDB** connection is verified; **MongoDB Atlas** connectivity remains unresolved with `{ name: 'Error', code: 'ECONNREFUSED' }`.)*
 
 **Database — MUST**
 
-- [x] Create the User schema. *(Note: `password` does not yet have `select: false`.)*
+- [x] Create the User schema. *(`password` and `authVersion` have `select: false` and are stripped in `toJSON`.)*
 - [x] Create the Project schema.
 - [x] Create the Task schema.
 - [x] Create the Activity schema.
-- [x] Define relationships and validation rules. *(Temporary Mongoose validation checks passed for all four models, including valid/invalid fields and populated references, against local MongoDB; temporary records and validation script were cleaned up.)*
+- [x] Define relationships and validation rules. *(Verified via Mongoose checks and automated backend test suites against isolated local `devtrack_test`.)*
 
 ### Dependencies
 
@@ -149,31 +149,31 @@ A running React frontend, Express backend, and working MongoDB connection.
 
 **Backend — MUST**
 
-- [ ] Implement user registration.
-- [ ] Validate registration fields.
-- [ ] Hash passwords using bcrypt.
-- [ ] Implement user login.
-- [ ] Verify passwords securely.
-- [ ] Generate JWT authentication tokens.
-- [ ] Configure HttpOnly authentication cookies.
-- [ ] Implement authentication middleware.
-- [ ] Implement logout.
-- [ ] Implement the current-user endpoint.
-- [ ] Protect private API endpoints.
+- [x] Implement user registration.
+- [x] Validate registration fields.
+- [x] Hash passwords using `bcryptjs`. *(Installed library is `bcryptjs` `^3.0.3`; `architecture.md` references `bcrypt`.)*
+- [x] Implement user login.
+- [x] Verify passwords securely.
+- [x] Generate JWT authentication tokens. *(HS256 pinned, explicit `JWT_EXPIRES_IN` duration units enforced.)*
+- [x] Configure HttpOnly authentication cookies.
+- [x] Implement authentication middleware. *(Validates JWT subject, `authVersion`, and `NotBeforeError`.)*
+- [x] Implement logout. *(Increments `authVersion`, clears auth cookie, rotates anonymous CSRF session.)*
+- [x] Implement the current-user endpoint.
+- [x] Protect private API endpoints. *(Includes per-session CSRF protection and rate limiting.)*
 
 **Frontend — MUST**
 
-- [ ] Create registration page.
-- [ ] Create login page.
-- [ ] Create authentication context.
-- [ ] Create protected route handling.
-- [ ] Connect authentication forms to backend APIs.
-- [ ] Display authentication errors.
-- [ ] Implement logout functionality.
+- [x] Create registration page. *(Client-side `confirmPassword`, 72 UTF-8 byte check; `confirmPassword` never sent.)*
+- [x] Create login page.
+- [x] Create authentication context.
+- [x] Create protected route handling. *(`ProtectedRoute` and `PublicOnlyRoute`.)*
+- [x] Connect authentication forms to backend APIs.
+- [x] Display authentication errors.
+- [x] Implement logout functionality. *(Includes `/api/auth/me` reconciliation on failure.)*
 
 ### Dependencies
 
-Phase 1 complete.
+Phase 1 complete *(local MongoDB verified; Atlas unresolved)*.
 
 ### Expected Output
 
@@ -188,6 +188,8 @@ A functional authentication system.
 - Protected routes reject unauthenticated requests.
 - Authenticated users can access protected pages.
 - Users can log out successfully.
+
+*(Verified: `server/tests/auth.test.js` 9/9 passed, ESLint/build passed, and manual browser checks passed.)*
 
 ### Testing Requirements
 
@@ -209,23 +211,23 @@ A functional authentication system.
 
 **Backend — MUST**
 
-- [ ] Implement project creation API.
-- [ ] Implement project listing API.
-- [ ] Implement project details API.
-- [ ] Implement project update API.
-- [ ] Implement project deletion or archiving.
-- [ ] Validate project information.
-- [ ] Enforce project ownership permissions.
+- [x] Implement project creation API.
+- [x] Implement project listing API. *(Supports `status` and regex-escaped `search` filters.)*
+- [x] Implement project details API. *(Includes aggregated `taskStats`.)*
+- [x] Implement project update API. *(Supports editing and restoring archived projects to `Active`.)*
+- [x] Implement project deletion or archiving. *(**Archive and restore only** via `DELETE /api/projects/:id` and `PUT /api/projects/:id`; no permanent deletion.)*
+- [x] Validate project information. *(Strict 24-hex IDs, `name` 2–100, `description` ≤1,000, status enum, calendar-checked deadlines, mass-assignment blocked.)*
+- [x] Enforce project ownership permissions. *(Owners mutate/archive/restore; members read-only; outsiders `403`.)*
 
 **Frontend — MUST**
 
-- [ ] Create projects listing page.
-- [ ] Create project creation form.
-- [ ] Create project details page.
-- [ ] Implement project editing.
-- [ ] Implement project deletion or archiving.
-- [ ] Display project status and deadline.
-- [ ] Display project task counts and progress where available.
+- [x] Create projects listing page. *(Default filter `All statuses`, including archived.)*
+- [x] Create project creation form. *(`ProjectFormModal`.)*
+- [x] Create project details page. *(`/projects/:id`.)*
+- [x] Implement project editing. *(Edit status options: `Active`, `On Hold`, `Completed` only; hidden for archived projects.)*
+- [x] Implement project deletion or archiving. *(Archive via `ConfirmDialog` only; separate `Restore` button restores to `Active`.)*
+- [x] Display project status and deadline. *(UTC-safe deadline formatting.)*
+- [x] Display project task counts and progress where available.
 
 ### Dependencies
 
@@ -241,8 +243,10 @@ A working project management module.
 - Users can view their projects.
 - Project information can be updated.
 - Users cannot modify projects they are not authorized to access.
-- Project deletion or archiving works correctly.
+- Project deletion or archiving works correctly. *(Archive and restore verified; permanent delete intentionally excluded.)*
 - Project data persists in MongoDB.
+
+*(Verified: `server/tests/project.test.js` 7/7 passed, ESLint/build passed, and manual browser checks passed.)*
 
 ### Testing Requirements
 
@@ -264,28 +268,28 @@ A working project management module.
 
 **Backend — MUST**
 
-- [ ] Implement task creation API.
-- [ ] Implement task listing API.
-- [ ] Implement task details API.
-- [ ] Implement task update API.
-- [ ] Implement task deletion API.
-- [ ] Implement task status updates.
-- [ ] Implement task priority handling.
-- [ ] Implement due-date validation.
-- [ ] Enforce project and task access permissions.
+- [x] Implement task creation API.
+- [x] Implement task listing API. *(Filters: `project`, `status`, `priority`, `overdue`, `search`; whitelisted sort: `createdAt`, `dueDate`, `updatedAt`.)*
+- [x] Implement task details API.
+- [x] Implement task update API. *(Supports clearing `description`/`dueDate`; blocks `project`/`createdBy`/`assignedTo` mass assignment.)*
+- [x] Implement task deletion API. *(Owner or task creator only; parent project preserved.)*
+- [x] Implement task status updates. *(`PATCH /api/tasks/:id/status`.)*
+- [x] Implement task priority handling.
+- [x] Implement due-date validation. *(Calendar-checked dates + UTC calendar-day `isOverdue`.)*
+- [x] Enforce project and task access permissions. *(Archived projects read-only: `409` on mutations.)*
 
 **Frontend — MUST**
 
-- [ ] Create task listing component.
-- [ ] Create task creation form.
-- [ ] Create task editing form.
-- [ ] Implement task deletion.
-- [ ] Display task status.
-- [ ] Display task priority.
-- [ ] Display due dates.
-- [ ] Implement status changes.
-- [ ] Implement task filtering and search.
-- [ ] Organize tasks by project.
+- [x] Create task listing component. *(`TaskCard.jsx` and `TasksPage.jsx`.)*
+- [x] Create task creation form. *(`TaskFormModal.jsx`.)*
+- [x] Create task editing form.
+- [x] Implement task deletion. *(Danger `ConfirmDialog` shown only to owner/creator.)*
+- [x] Display task status.
+- [x] Display task priority.
+- [x] Display due dates. *(Including `Overdue` badge; never on `Completed` tasks.)*
+- [x] Implement status changes. *(Quick status selector calling `PATCH /api/tasks/:id/status`.)*
+- [x] Implement task filtering and search. *(`TaskFilters.jsx` with debounced search, filters, sorting, and clear filters.)*
+- [x] Organize tasks by project. *(Grouped by project on `/tasks` and integrated live inside `/projects/:id`.)*
 
 **Task Statuses**
 
@@ -320,6 +324,8 @@ A fully functional task management module.
 - Unauthorized task operations are rejected.
 - Changes persist in MongoDB.
 
+*(Verified: `server/tests/task.test.js` 7/7 passed, ESLint/build passed, and populated-task browser verification performed for create, edit, status changes, filtering, searching, sorting, and deletion.)*
+
 ### Testing Requirements
 
 - Test task CRUD operations.
@@ -340,35 +346,35 @@ A fully functional task management module.
 
 **Dashboard — MUST**
 
-- [ ] Display total projects.
-- [ ] Display total tasks.
-- [ ] Display completed tasks.
-- [ ] Display pending tasks.
-- [ ] Display in-progress tasks.
-- [ ] Display overdue tasks.
-- [ ] Display recent projects.
-- [ ] Display recent tasks.
-- [ ] Display project progress.
+- [x] Display total projects. *(Includes `archivedProjects` note when > 0.)*
+- [x] Display total tasks.
+- [x] Display completed tasks.
+- [x] Display pending tasks. *(`Todo` + `In Review`.)*
+- [x] Display in-progress tasks.
+- [x] Display overdue tasks.
+- [x] Display recent projects. *(Max 5, ordered by `updatedAt` desc.)*
+- [x] Display recent tasks. *(Max 5, ordered by `updatedAt` desc; empty state verified in browser, populated recent-task items verified via `dashboard.test.js`.)*
+- [x] Display project progress. *(Overall progress bar + per-project progress bars.)*
 
 **Frontend Integration — MUST**
 
-- [ ] Connect dashboard to backend APIs.
-- [ ] Connect project pages to project APIs.
-- [ ] Connect task pages to task APIs.
-- [ ] Implement navigation between modules.
-- [ ] Implement loading states.
-- [ ] Implement empty states.
-- [ ] Implement error states.
-- [ ] Verify authentication across application pages.
+- [x] Connect dashboard to backend APIs. *(`GET /api/dashboard/stats` via `client/src/services/dashboardService.js`.)*
+- [x] Connect project pages to project APIs.
+- [x] Connect task pages to task APIs.
+- [x] Implement navigation between modules. *(Hardcoded `0` Tasks badge removed from `Sidebar.jsx`.)*
+- [x] Implement loading states.
+- [x] Implement empty states.
+- [x] Implement error states. *(With `Retry` control.)*
+- [x] Verify authentication across application pages.
 
-**Collaboration — SHOULD**
+**Collaboration — SHOULD *(Deferred)***
 
 - [ ] Allow users to add existing registered users to projects.
 - [ ] Display project members.
 - [ ] Allow tasks to be assigned to project members.
 - [ ] Enforce membership and assignment permissions.
 
-**Activity Tracking — SHOULD**
+**Activity Tracking — SHOULD *(Deferred)***
 
 - [ ] Record project creation and updates.
 - [ ] Record task creation and updates.
@@ -392,6 +398,8 @@ A connected application with a working dashboard and core user workflows.
 - Authentication is maintained across protected pages.
 - SHOULD features are implemented only if the MUST features are stable.
 
+*(Verified: `server/tests/dashboard.test.js` 4/4 passed — total backend suite **4 files, 27/27 passed**; ESLint/build passed; live Dashboard browser verification passed after backend restart.)*
+
 ### Testing Requirements
 
 - Verify dashboard statistics against database records.
@@ -411,33 +419,33 @@ A connected application with a working dashboard and core user workflows.
 
 **Functional Testing — MUST**
 
-- [ ] Test registration and login.
-- [ ] Test logout.
-- [ ] Test project CRUD operations.
-- [ ] Test task CRUD operations.
-- [ ] Test task status and priority updates.
-- [ ] Test dashboard statistics.
-- [ ] Test project and task permissions.
-- [ ] Test invalid form submissions.
+- [x] Test registration and login. *(Automated + manual.)*
+- [x] Test logout. *(Automated + manual.)*
+- [x] Test project CRUD operations. *(Automated + manual; archive/restore only.)*
+- [x] Test task CRUD operations. *(Automated + manual.)*
+- [x] Test task status and priority updates. *(Automated + manual.)*
+- [x] Test dashboard statistics. *(Automated + live browser verification.)*
+- [x] Test project and task permissions. *(Automated across `owner`, `member`, `outsider`.)*
+- [x] Test invalid form submissions. *(Automated + manual validation.)*
 
 **Security Testing — MUST**
 
-- [ ] Verify password hashing.
-- [ ] Verify protected API routes.
-- [ ] Verify authorization checks.
-- [ ] Verify environment variables are not exposed.
-- [ ] Verify CORS configuration.
-- [ ] Verify authentication cookie settings.
-- [ ] Verify backend input validation.
-- [ ] Verify sensitive fields are excluded from responses.
+- [x] Verify password hashing. *(Tested in `auth.test.js` using `bcryptjs`.)*
+- [x] Verify protected API routes. *(Tested across all 4 suites.)*
+- [x] Verify authorization checks. *(Tested across project, task, and dashboard suites.)*
+- [x] Verify environment variables are not exposed. *(`.env` ignored by Git; not committed in `5c2e26e`.)*
+- [x] Verify CORS configuration. *(Runtime HTTP headers and preflight verified `2026-12-27`.)*
+- [x] Verify authentication cookie settings. *(`HttpOnly`, `Path=/`, `Max-Age` aligned with JWT expiry.)*
+- [x] Verify backend input validation. *(Automated across auth, project, and task suites.)*
+- [x] Verify sensitive fields are excluded from responses. *(Verified `password`, `authVersion`, and dashboard emails excluded.)*
 
 **UI Testing — MUST**
 
-- [ ] Test desktop layouts.
+- [ ] Test desktop layouts. *(Partially verified; full final cross-viewport pass pending.)*
 - [ ] Test tablet layouts.
 - [ ] Test mobile layouts.
-- [ ] Verify forms and navigation.
-- [ ] Verify loading and error states.
+- [x] Verify forms and navigation.
+- [x] Verify loading and error states. *(Minor note: Dashboard error banner currently renders above `0` fallback cards. Error and empty states observed; transient loading spinner not captured in browser without throttling.)*
 - [ ] Fix major UI inconsistencies.
 
 **Code Quality — SHOULD**
@@ -445,8 +453,8 @@ A connected application with a working dashboard and core user workflows.
 - [ ] Remove unused code.
 - [ ] Review duplicate logic.
 - [ ] Review API error handling.
-- [ ] Add tests for important business logic.
-- [ ] Review console errors and warnings.
+- [x] Add tests for important business logic. *(4 backend test files, 27/27 passed.)*
+- [x] Review console errors and warnings. *(0 console errors observed in Phase 5 browser verification.)*
 
 ### Dependencies
 
@@ -483,40 +491,40 @@ A stable and tested application ready for demonstration.
 
 **Project Documentation — MUST**
 
-- [ ] Create or update `README.md`.
-- [ ] Add project description.
-- [ ] Document key features.
-- [ ] Document the MERN technology stack.
-- [ ] Explain the system architecture.
-- [ ] Add installation instructions.
-- [ ] Add frontend setup instructions.
-- [ ] Add backend setup instructions.
-- [ ] Document environment variables.
+- [x] Create or update `README.md`. *(Updated `2026-12-27`; pending commit.)*
+- [x] Add project description.
+- [x] Document key features.
+- [x] Document the MERN technology stack.
+- [x] Explain the system architecture.
+- [x] Add installation instructions.
+- [x] Add frontend setup instructions.
+- [x] Add backend setup instructions.
+- [x] Document environment variables.
 - [ ] Add screenshots.
-- [ ] Document known limitations.
+- [x] Document known limitations.
 
 **Code0 Documentation — MUST**
 
-- [ ] Update `docs/CODE0_USAGE.md`.
-- [ ] Record 3–5 genuine Code0 development activities.
-- [ ] Explain what Code0 suggested or implemented.
-- [ ] Explain what was independently verified.
-- [ ] Record the final outcome of each activity.
-- [ ] Do not fabricate AI usage or verification.
+- [x] Update `docs/CODE0_USAGE.md`. *(Historical `2026-12-26` snapshot exists; left untouched until after submission as instructed.)*
+- [ ] Record 3–5 genuine Code0 development activities. *(5 activities recorded in `2026-12-26` snapshot; Activity 1 marked incomplete/unchecked.)*
+- [x] Explain what Code0 suggested or implemented.
+- [x] Explain what was independently verified.
+- [x] Record the final outcome of each activity.
+- [x] Do not fabricate AI usage or verification.
 
 **GitHub — MUST**
 
 - [ ] Review repository contents.
 - [ ] Remove accidental secrets and unnecessary files.
-- [ ] Verify `.gitignore`.
-- [ ] Commit all final changes.
-- [ ] Push changes to the public GitHub repository.
+- [x] Verify `.gitignore`.
+- [ ] Commit all final changes. *(App code committed in `5c2e26e`; updated docs pending commit.)*
+- [ ] Push changes to the public GitHub repository. *(`5c2e26e` pushed; docs commit pending.)*
 - [ ] Verify the README renders correctly.
 
 **Demonstration — MUST**
 
-- [ ] Prepare a working application.
-- [ ] Prepare sample project data.
+- [x] Prepare a working application.
+- [ ] Prepare sample project data. *(1 active project exists.)*
 - [ ] Prepare sample tasks.
 - [ ] Verify the main workflows.
 - [ ] Prepare a short feature demonstration.
@@ -587,11 +595,13 @@ A publicly accessible deployed application.
 
 The following features are outside the essential assessment MVP and must not interrupt the core development phases.
 
+- Project member management & task assignment (`SHOULD`, deferred from Phase 5).
+- Activity tracking & `/activity` timeline (`SHOULD`, deferred from Phase 5).
+- Visual / drag-and-drop Kanban board.
 - Real-time collaboration.
 - Real-time notifications.
 - Email invitations.
 - Task comments and discussions.
-- Drag-and-drop Kanban board.
 - Advanced analytics and reports.
 - Gantt charts and timeline views.
 - File attachments.
@@ -602,28 +612,26 @@ The following features are outside the essential assessment MVP and must not int
 - Progressive Web App support.
 - Advanced role-based access control.
 
-These features can be considered after the assessment MVP is complete.
-
 ---
 
 ## Development Completion Criteria
 
 DevTrack is considered assessment-ready when:
 
-- [ ] The application uses the required MERN stack.
-- [ ] Users can register, log in, and log out.
-- [ ] Authentication and authorization work correctly.
-- [ ] Users can create and manage projects.
-- [ ] Users can create and manage tasks.
-- [ ] Task status and priority can be updated.
-- [ ] Dashboard statistics display meaningful data.
-- [ ] Data persists in MongoDB.
-- [ ] Input validation and error handling work.
-- [ ] Critical workflows have been tested.
-- [ ] The public GitHub repository is updated.
-- [ ] README documentation is complete.
-- [ ] 3–5 genuine Code0 usage activities are documented.
-- [ ] Known limitations are disclosed.
+- [x] The application uses the required MERN stack.
+- [x] Users can register, log in, and log out.
+- [x] Authentication and authorization work correctly.
+- [x] Users can create and manage projects. *(Archive/restore only.)*
+- [x] Users can create and manage tasks.
+- [x] Task status and priority can be updated.
+- [x] Dashboard statistics display meaningful data.
+- [x] Data persists in MongoDB. *(Local MongoDB verified; Atlas unresolved.)*
+- [x] Input validation and error handling work.
+- [x] Critical workflows have been tested. *(4 backend test files, 27/27 passed + manual browser checks.)*
+- [ ] The public GitHub repository is updated. *(`5c2e26e` pushed; docs commit pending.)*
+- [x] README documentation is complete. *(Updated locally; pending commit and render check.)*
+- [ ] 3–5 genuine Code0 usage activities are documented. *(Snapshot exists in `docs/CODE0_USAGE.md`; Activity 1 unchecked.)*
+- [x] Known limitations are disclosed.
 - [ ] The developer can explain the implementation.
 
 ## Final Development Rule
