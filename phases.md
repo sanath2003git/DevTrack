@@ -43,16 +43,16 @@ Advanced collaboration, integrations, and deployment must not delay the working 
 
 - [x] Create the public GitHub repository.
 - [x] Clone the repository using GitHub Desktop.
-- [ ] Create `PRD.md`.
-- [ ] Create `architecture.md`.
-- [ ] Create `rules.md`.
-- [ ] Create `phases.md`.
-- [ ] Create `design.md`.
-- [ ] Create `memory.md`.
-- [ ] Create `docs/CODE0_USAGE.md`.
-- [ ] Review and commit the context documents.
-- [ ] Verify Code0 extension installation.
-- [ ] Configure the initial `.gitignore`.
+- [x] Create `PRD.md`.
+- [x] Create `architecture.md`.
+- [x] Create `rules.md`.
+- [x] Create `phases.md`.
+- [x] Create `design.md`.
+- [x] Create `memory.md`.
+- [x] Create `docs/CODE0_USAGE.md`.
+- [ ] Review and commit the context documents. *(Remote push status of all documents other than `PRD.md` and latest updates remains unverified.)*
+- [ ] Verify Code0 extension installation. *(Pending direct verification in VS Code.)*
+- [x] Configure the initial `.gitignore`. *(Root `.gitignore`, `client/.gitignore`, and `server/.gitignore` exclude `node_modules/`, `.env`, and `.env.*` while preserving `!.env.example`.)*
 
 ### Dependencies
 
@@ -87,32 +87,32 @@ A documented and organized project repository ready for implementation.
 
 **Frontend — MUST**
 
-- [ ] Initialize React using Vite.
-- [ ] Configure the JavaScript environment.
-- [ ] Configure Tailwind CSS.
-- [ ] Install React Router DOM and Axios after approval.
-- [ ] Create the initial frontend folder structure.
-- [ ] Create the main application entry point.
-- [ ] Verify the frontend runs locally.
+- [x] Initialize React using Vite.
+- [x] Configure the JavaScript environment.
+- [x] Configure Tailwind CSS. *(Tailwind CSS v4 configured via `@tailwindcss/vite` plugin; global reset/base rules moved into `@layer base`. Visual styling inspection after the `@layer base` change remains pending.)*
+- [x] Install React Router DOM and Axios after approval. *(Routes configured for `/`, `/projects`, `/tasks`, `/activity`, `/settings`, and `*` → `/`; Axios service configured with `VITE_API_URL` fallback and `withCredentials: true`.)*
+- [x] Create the initial frontend folder structure. *(Includes `client/src/components/dashboard/`.)*
+- [x] Create the main application entry point.
+- [x] Verify the frontend runs locally. *(Build, lint, dev server startup, and manual browser navigation through the required routes reported working; styling inspection after the `@layer base` change remains pending.)*
 
 **Backend — MUST**
 
-- [ ] Initialize the Node.js project.
-- [ ] Configure Express.js.
-- [ ] Configure ES Modules.
-- [ ] Create the backend folder structure.
-- [ ] Configure environment variables.
-- [ ] Configure CORS and JSON middleware.
-- [ ] Create a basic health-check endpoint.
-- [ ] Connect the backend to MongoDB Atlas using Mongoose.
+- [x] Initialize the Node.js project. *(Note: `server/package.json` still lists `"main": "index.js"` and `morgan` under `devDependencies`.)*
+- [x] Configure Express.js. *(Startup verified against local MongoDB.)*
+- [x] Configure ES Modules.
+- [ ] Create the backend folder structure. *(Pending verification of all documented subdirectories under `server/src/` and `server/tests/`; `config/` and `models/` exist and are verified.)*
+- [x] Configure environment variables. *(`dotenv/config` loaded in `server/src/app.js`; `server/.env.example` and `client/.env.example` created with placeholder values.)*
+- [x] Configure CORS and JSON middleware. *(`cors({ origin: clientUrl, credentials: true })` and `express.json()` configured in `server/src/app.js`; credentialed cross-origin CORS runtime behavior has NOT been tested yet.)*
+- [x] Create a basic health-check endpoint. *(`GET /api/health` returned the documented successful response against local MongoDB.)*
+- [ ] Connect the backend to MongoDB Atlas using Mongoose. *(**Local MongoDB** connection is verified; **MongoDB Atlas** connectivity remains unresolved with `{ name: 'Error', code: 'ECONNREFUSED' }`.)*
 
 **Database — MUST**
 
-- [ ] Create the User schema.
-- [ ] Create the Project schema.
-- [ ] Create the Task schema.
-- [ ] Create the Activity schema.
-- [ ] Define relationships and validation rules.
+- [x] Create the User schema. *(Note: `password` does not yet have `select: false`.)*
+- [x] Create the Project schema.
+- [x] Create the Task schema.
+- [x] Create the Activity schema.
+- [x] Define relationships and validation rules. *(Temporary Mongoose validation checks passed for all four models, including valid/invalid fields and populated references, against local MongoDB; temporary records and validation script were cleaned up.)*
 
 ### Dependencies
 
