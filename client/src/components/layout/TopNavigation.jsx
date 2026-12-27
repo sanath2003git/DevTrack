@@ -1,6 +1,17 @@
+import { useAuth } from '../../hooks/useAuth.js'
 import Icon from '../common/Icon.jsx'
 
+function getInitial(name) {
+  if (typeof name !== 'string' || !name.trim()) {
+    return 'D'
+  }
+
+  return name.trim()[0].toUpperCase()
+}
+
 function TopNavigation({ title, onMenuClick }) {
+  const { user } = useAuth()
+
   return (
     <header className="top-navigation">
       <div className="top-navigation__heading">
@@ -18,7 +29,13 @@ function TopNavigation({ title, onMenuClick }) {
       </div>
       <div className="top-navigation__actions">
         <span className="top-navigation__hint">Your projects, in one place</span>
-        <div aria-label="DevTrack workspace" className="top-navigation__user">D</div>
+        <div
+          aria-label={user?.name || 'DevTrack workspace'}
+          className="top-navigation__user"
+          title={user?.name || undefined}
+        >
+          {getInitial(user?.name)}
+        </div>
       </div>
     </header>
   )

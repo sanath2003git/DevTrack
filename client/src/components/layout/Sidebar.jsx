@@ -1,16 +1,58 @@
+import { useState } from 'react'
+import { useNavigate } from 'react-router-dom'
+import { useAuth } from '../../hooks/useAuth.js'
 import Icon from '../common/Icon.jsx'
 
 const primaryNavigation = [
-  { label: 'Overview', icon: 'grid' },
-  { label: 'Projects', icon: 'briefcase' },
-  { label: 'Tasks', icon: 'checkSquare' },
-  { label: 'Activity', icon: 'activity' },
+  { label: 'Overview', icon: 'grid', path: '/' },
+  { label: 'Projects', icon: 'briefcase', path: '/projects' },
+  { label: 'Tasks', icon: 'checkSquare', path: '/tasks' },
+  { label: 'Activity', icon: 'activity', path: '/activity' },
 ]
 
-function Sidebar({ activeSection, onNavigate, isOpen, onClose }) {
-  function navigateTo(section) {
-    onNavigate(section)
+function getInitials(name) {
+  if (typeof name !== 'string' || !name.trim()) {
+    return 'DT'
+  }
+
+  return name
+    .trim()
+    .split(/\s+/)
+    .slice(0, 2)
+    .map((part) => part[0].toUpperCase())
+    .join('')
+}
+
+function Sidebar({ activeSection, isOpen, onClose }) {
+  const { logout, user } = useAuth()
+  const navigate = useNavigate()
+  const [isLoggingOut, setIsLoggingOut] = useState(false)
+  const [logoutError, setLogoutError] = useState(null)
+
+  function navigateTo(path) {
+    navigate(path)
     onClose()
+  }
+
+  async function handleLogout() {
+    if (isLoggingOut) {
+      return
+    }
+
+    setIsLoggingOut(true)
+    setLogoutError(null)
+
+    try {
+      const result = await logout()
+      if (result.cleared) {
+        onClose()
+        navigate('/login', { replace: true })
+      } else {
+        setLogoutError(result.message)
+      }
+    } finally {
+      setIsLoggingOut(false)
+    }
   }
 
   return (
@@ -47,17 +89,16 @@ function Sidebar({ activeSection, onNavigate, isOpen, onClose }) {
         <nav className="sidebar__navigation">
           <p className="sidebar__label">WORKSPACE</p>
           <ul className="navigation-list">
-            {primaryNavigation.map(({ label, icon }) => (
+            {primaryNavigation.map(({ label, icon, path }) => (
               <li key={label}>
                 <button
                   aria-current={activeSection === label ? 'page' : undefined}
                   className={`navigation-link${activeSection === label ? ' navigation-link--active' : ''}`}
-                  onClick={() => navigateTo(label)}
+                  onClick={() => navigateTo(path)}
                   type="button"
                 >
                   <Icon name={icon} size={19} />
                   <span>{label}</span>
-                  {label === 'Tasks' && <span className="navigation-link__count">0</span>}
                 </button>
               </li>
             ))}
@@ -69,7 +110,7 @@ function Sidebar({ activeSection, onNavigate, isOpen, onClose }) {
               <button
                 aria-current={activeSection === 'Settings' ? 'page' : undefined}
                 className={`navigation-link${activeSection === 'Settings' ? ' navigation-link--active' : ''}`}
-                onClick={() => navigateTo('Settings')}
+                onClick={() => navigateTo('/settings')}
                 type="button"
               >
                 <Icon name="settings" size={19} />
@@ -88,15 +129,32 @@ function Sidebar({ activeSection, onNavigate, isOpen, onClose }) {
             </div>
           </div>
           <div className="profile">
-            <div className="profile__avatar" aria-hidden="true">DT</div>
-            <div className="profile__copy">
-              <span className="profile__name">DevTrack workspace</span>
-              <span className="profile__detail">Local preview</span>
+            <div className="profile__avatar" aria-hidden="true">
+              {getInitials(user?.name)}
             </div>
-            <button aria-label="Workspace profile options" className="icon-button profile__more" type="button">
-              <span aria-hidden="true">···</span>
+            <div className="profile__copy">
+              <span className="profile__name">{user?.name || 'DevTrack workspace'}</span>
+              <span className="profile__detail">{user?.email || 'Local preview'}</span>
+            </div>
+            <button
+              aria-label="Sign out"
+              className="icon-button profile__more"
+              disabled={isLoggingOut}
+              onClick={handleLogout}
+              title="Sign out"
+              type="button"
+            >
+              <Icon name="logOut" size={16} />
             </button>
           </div>
+          {logoutError && (
+            <p
+              className="mt-2 rounded-lg border border-dt-error/40 bg-dt-error/10 px-2.5 py-2 text-xs text-dt-text-main"
+              role="alert"
+            >
+              {logoutError}
+            </p>
+          )}
         </div>
       </aside>
     </>
