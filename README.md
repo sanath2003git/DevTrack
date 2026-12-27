@@ -226,7 +226,28 @@ corepack pnpm@10.6.5 --dir client run build
 
 ## Screenshots and Demo
 
-Screenshots and final demo assets can be added during Phase 7 submission preparation.
+Desktop screenshots captured from the local running application (`1440 × 900` viewport):
+
+### Dashboard
+![DevTrack Dashboard](screenshots/dashboard.png)
+
+### Projects List
+![DevTrack Projects List](screenshots/projects.png)
+
+### Project Details
+![DevTrack Project Details](screenshots/project-details.png)
+
+### Tasks
+![DevTrack Tasks](screenshots/tasks.png)
+
+### Profile / Settings
+![DevTrack Profile and Settings](screenshots/profile.png)
+
+### Login
+![DevTrack Login](screenshots/login.png)
+
+### Register
+![DevTrack Register](screenshots/register.png)
 
 ## AI-Assisted Development
 
